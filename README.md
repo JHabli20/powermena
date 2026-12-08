@@ -1,82 +1,106 @@
-# Powermena
-
-The working app for the creators, agents and team of one creator agency, in Arabic and English. I designed, built and ship it at Devign LLC.
-
-**At a glance**
-
-- **What it is:** a creator sees their month, level, reports and reward estimate. The owner sees what needs a decision today.
-- **Who uses it:** creators, agents who look after them, and the agency owner and staff. Anyone 18 or older can create an account, then applies or accepts an invitation. The team confirms them before their own figures show.
-- **Stack:** React Native with Expo, TypeScript, Laravel 12, MariaDB, Redis, Docker, and a React web console.
-- **Languages:** Arabic (default, full right-to-left layout) and English.
-- **Links:** [Website](https://powermena.com/) | [App Store](https://apps.apple.com/app/id6834997443) | [Google Play](https://play.google.com/store/apps/details?id=com.devignlb.powermena)
-
-![Short demo of the app](hero/hero.gif)
-
-<p>
-<img src="screens/01-creator-home.png" width="23%" alt="screen 1">
-<img src="screens/03-weekly-report.png" width="23%" alt="screen 2">
-<img src="screens/04-owner-today.png" width="23%" alt="screen 3">
-<img src="screens/05-owner-decide.png" width="23%" alt="screen 4">
+<p align="center">
+  <img src="assets/banner.svg" alt="Powermena" width="100%">
 </p>
 
-Screenshots are from the public store listing. All data shown is demo data.
+<p align="center">
+  <a href="https://powermena.com/"><img src="https://img.shields.io/badge/Website-powermena.com-E11D48?style=for-the-badge" alt="Website"></a>
+  <a href="https://apps.apple.com/app/id6834997443"><img src="https://img.shields.io/badge/App_Store-v1.1-111827?style=for-the-badge&logo=apple&logoColor=white" alt="App Store"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.devignlb.powermena"><img src="https://img.shields.io/badge/Google_Play-live-3DDC84?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play"></a>
+</p>
 
-## What I built
+<p align="center">
+  <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native">
+  <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB">
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+</p>
 
-- Creator home: diamonds so far, valid days, LIVE hours and progress to the next level.
-- Rewards tab with an estimate in Egyptian pounds from the agency's own reward table. Payment happens outside the app.
-- Levels and what each one asks for.
-- Weekly and monthly performance reports with a suggested next step.
-- Events and standings, announcements and polls, a rewards calculator and short guides.
-- Messages with the team and agents, with report a message and block a person. Reported messages are kept apart for staff.
+The working app for the creators, agents and owner of one TikTok LIVE creator agency, in Arabic and English. A creator sees their month, level, reports and reward estimate. The owner sees what needs a decision today. I designed it, built it and ship it at Devign LLC.
+
+> [!NOTE]
+> The source is private because it is client work. This page covers what the product does and how I build and release it.
+
+<table align="center">
+  <tr>
+    <td align="center"><b>iOS + Android</b><br>both live</td>
+    <td align="center"><b>Arabic first</b><br>full right-to-left</td>
+    <td align="center"><b>3 kinds of user</b><br>creator, agent, owner</td>
+    <td align="center"><b>Free</b><br>promises no result</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="hero/hero.gif" width="260" alt="Short walkthrough of the app">
+</p>
+
+<p align="center">
+  <img src="screens/01-creator-home.webp" width="23%" alt="Creator home with progress to the next level">
+  <img src="screens/03-weekly-report.webp" width="23%" alt="Weekly performance report">
+  <img src="screens/04-owner-today.webp" width="23%" alt="Owner view: Today">
+  <img src="screens/05-owner-decide.webp" width="23%" alt="Owner view: Decide">
+</p>
+
+<p align="center"><sub>Screens from the public store listing. All data is demo data.</sub></p>
+
+## What it does
+
+- Creator home with diamonds so far, valid days, LIVE hours and progress to the next level.
+- A rewards tab with an estimate in Egyptian pounds from the agency's own reward table. Payment happens outside the app.
+- Levels and what each one asks for, weekly and monthly performance reports, and a suggested next step.
+- Events and standings, announcements, polls, a rewards calculator and short guides.
+- Messages with the team and agents. A creator can report a message or block a person, and reported messages are kept apart for staff.
 - A violations view that shows account restrictions and the steps to appeal inside TikTok.
-- An assistant on the sign-in screen that answers general questions, with no account needed.
+- An assistant on the sign-in screen that answers general questions with no account needed.
 - Owner and agent screens: Today, Creators, Decide (recommendations, appeals and flagged items) and Agency.
-- Sign-in with email, Apple, Google or TikTok, and account deletion in the app or on the website.
-- The app is free, sells nothing and promises no result or amount.
+- Sign-in with email, Apple, Google or TikTok.
 
-## Key technical decisions
+## How it is built
+
+```mermaid
+flowchart LR
+  T["TikTok figures<br/>read-only"] --> S["Backstage sync<br/>server-side reader"]
+  S --> API
+  APP["Mobile app<br/>creators, agents, owner"] --> API
+  WEB["Web console<br/>roster, levels, rules, events, messages"] --> API
+  API["Laravel 12 API<br/>role-based access"]
+  API --> DB[("MariaDB")]
+  API --> R[("Redis")]
+  API --> AI["Opt-in AI coach and reports"]
+
+  classDef client fill:#DBEAFE,stroke:#3B82F6,color:#0B1220
+  classDef core fill:#DCFCE7,stroke:#22C55E,color:#0B1220
+  classDef data fill:#FEF3C7,stroke:#D97706,color:#0B1220
+  classDef ai fill:#F3E8FF,stroke:#A855F7,color:#0B1220
+  classDef ext fill:#F1F5F9,stroke:#64748B,color:#0B1220
+  class APP,WEB client
+  class API,S core
+  class DB,R data
+  class AI ai
+  class T ext
+```
 
 - **Arabic first.** Arabic is the default and the layout is fully right-to-left, with English alongside.
-- **Per-agency reward rules.** Estimates come from the agency's own reward table. The numbers are display figures only.
-- **Role-based access.** Creators, agents and staff see different data. Agents see the creators they look after.
-- **Backstage data sync.** A server-side reader brings in the agency's TikTok figures read-only, so the app never writes anything back to TikTok.
+- **Per-agency reward rules.** Estimates come from the agency's own reward table, and the numbers are display figures only.
+- **Role-based access.** Creators, agents and staff see different data, and agents only see the creators they look after.
+- **Read-only data sync.** A server-side reader brings in the agency's TikTok figures, so the app never writes anything back to TikTok.
 - **Reports, not payouts.** The app shows figures and estimates. No money moves through it.
-- **Own admin panel.** The team runs the roster, levels, events, announcements, reward rules and messages from a web console, so changes do not need a developer.
-- **Account deletion and privacy.** Delete account is in the app and on the website, and the store listing states what the app does and does not do.
-- **A dedicated server.** The app runs on its own server, separate from my other apps.
+- **An admin panel for the team.** The roster, levels, events, announcements, reward rules and messages are managed from a web console, so changes do not need a developer.
+- **A dedicated server,** separate from my other apps.
 
-## How I ship safely
+## How I ship it
 
-- **Store releases.** The app is in both stores. iOS goes through TestFlight first, and the Android build is signed and uploaded to Google Play separately.
-- **Over-the-air updates with a rollback.** Every update is published to a testing channel first and promoted only after a go-ahead. Each release has the previous update ready to republish.
-- **An off switch for the update screen**, so a bad update screen can be disabled without a new release.
-- **Release checks.** Deployment, backend, console and mobile checks run by hand before each release. Backend tests use a throwaway database and never touch a live one.
+- The app is in both stores. iOS goes through TestFlight first, and the Android build is signed and uploaded to Google Play separately.
+- Every over-the-air update goes to a testing channel first and is promoted only after a go-ahead. Each release has the previous update ready to republish.
+- The update screen has an off switch, so a bad one can be disabled without a new release.
+- Deployment, backend, console and mobile checks run before each release. Backend tests use a throwaway database and never touch a live one.
 
 ## AI features
 
-- **Optional AI coach and reports,** which a creator turns on only if they choose to.
-- **Assistant on the sign-in screen** for general questions about TikTok LIVE and the agency.
+Both are optional. A creator turns on the AI coach and reports only if they choose to, and the sign-in assistant answers general questions about TikTok LIVE and the agency.
 
-The AI model provider varies by app.
-
-## Links
-
-| | |
-|---|---|
-| Website | https://powermena.com/ |
-| App Store | https://apps.apple.com/app/id6834997443 (current iOS version 1.1) |
-| Google Play | https://play.google.com/store/apps/details?id=com.devignlb.powermena |
-
-## What I'd do next
-
-- Add Android screenshots. The images here come from the iPhone store listing.
-- Refresh the screenshots to match the latest design.
-
-Not affiliated with TikTok or ByteDance.
-
-## Contact
-
-[Jad Habli on LinkedIn](https://www.linkedin.com/in/jad-habli/)
-
-Case study only, source code is private.
+<p align="center">
+  <sub>Built by <a href="https://www.linkedin.com/in/jad-habli/">Jad Habli</a> · <a href="https://github.com/JHabli20">More work</a></sub>
+</p>
